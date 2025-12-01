@@ -1,0 +1,21 @@
+services:
+  controller:
+    container_name: llo-docker-controller
+    image: eclipseaerios/llo-docker-controller:1.1.0
+    restart: always
+    labels:
+      - "app.docker.io.name=llo-docker-controller"
+      - "app.docker.io.instance=44095d5b-99b6-44b2-a7cb-ca2327f670eb"
+      - "app.docker.io.version=1.0.0"
+      - "app.docker.io.component=controller"
+      - "app.docker.io.managed-by=Docker-compose"
+      - "app.docker.io.isMainInterface=true"
+    environment:
+      - APP_ENV=production
+      - NATS_URL=nats://192.168.250.236:4222
+      - LLO_ID=CloudFerro-Docker
+      - IE_ID=2473d6a5a43b
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID}"

@@ -1,0 +1,287 @@
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "rabbitmq",
+    "service": "queue-service",
+    "action": "create",
+    "image": "rabbitmq",
+    "imageRegistry": {
+      "url": "custom.registry.io",
+      "username": "queue_user"
+    },
+    "ports": [
+      {
+        "number": 5672,
+        "protocol": "TCP"
+      },
+      {
+        "number": 15672,
+        "protocol": "TCP"
+      }
+    ],
+    "envVars": [
+      {
+        "key": "RABBITMQ_DEFAULT_USER",
+        "value": "pepe"
+      },
+      {
+        "key": "RABBITMQ_DEFAULT_PASS",
+        "value": "p4ss"
+      }
+    ]
+  }
+}'
+
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "nginx",
+    "service": "1234abcd5678",
+    "action": "update",
+    "image": "my-private-container-registry.eu/nginx",
+    "imageRegistry": {
+      "username": "<username>",
+      "password": "<token>"
+    },
+    "exposePorts": true,
+    "privileged": true,
+    "ports": [
+      {
+        "number": 80,
+        "protocol": "TCP"
+      },
+      {
+        "number": 443,
+        "protocol": "TCP"
+      }
+    ],
+    "envVars": [
+      {
+        "key": "TEST",
+        "value": "pepe"
+      },
+      {
+        "key": "OTHER",
+        "value": "p4ss"
+      }
+    ]
+  }
+}'
+
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "nginx",
+    "service": "1234abcd5678",
+    "action": "delete"
+  }
+}'
+
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "orionld",
+    "service": "1234abcd5678",
+    "action": "create",
+    "image": "my-private-container-registry.eu/orion-ld:1.2.0",
+    "imageRegistry": {
+      "username": "<username>",
+      "password": "<token>"
+    },
+    "exposePorts": true,
+    "privileged": false,
+    "ports": [
+      {
+        "number": 1026,
+        "protocol": "TCP"
+      }
+    ],
+    "cliArgs": [
+      {
+      "key": "-brokerId",
+      "value": "test-llo-docker-broker"
+      },
+      {
+        "key": "-dbhost",
+        "value": "172.23.114.65"
+      },
+      {
+        "key": "-t",
+        "value": "0-255"
+      },
+      {
+        "key": "-logLevel",
+        "value": "DEBUG"
+      },
+      {
+        "key": "-forwarding"
+      },
+      {
+        "key": "-mongocOnly"
+      },
+      {
+        "key": "-wip",
+        "value": "entityMaps,distSubs"
+      },
+      {
+        "key": "-disableFileLog"
+      },
+      {
+        "key": "-noArrayReduction"
+      },
+      {
+        "key": "-subordinateEndpoint",
+        "value": "http://192.168.1.25:1026/ngsi-ld/ex/v1"
+      },
+      {
+        "key": "-socketService"
+      }
+    ]
+  }
+}'
+
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "mongodb",
+    "service": "1234abcd5678",
+    "action": "create",
+    "image": "mongo:7.0.12",
+    "exposePorts": true,
+    "privileged": false,
+    "ports": [
+      {
+        "number": 27017,
+        "protocol": "TCP"
+      }
+    ]
+  }
+}'
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "orionld",
+    "service": "1234abcd5678",
+    "action": "delete"
+  }
+}'
+
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "mongodb",
+    "service": "1234abcd5678",
+    "action": "delete"
+  }
+}'
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "nginx",
+    "service": "1234abcd5678",
+    "action": "create",
+    "image": "nginx",
+    "exposePorts": true,
+    "ports": [
+      {
+        "number": 80,
+        "protocol": "TCP"
+      },
+      {
+        "number": 443,
+        "protocol": "TCP"
+      }
+    ],
+    "envVars": [
+      {
+        "key": "TEST",
+        "value": "pepe"
+      }
+    ]
+  }
+}'
+
+nats pub events.docker-machine-2 '{
+  "specversion": "1.0",
+  "id": "e5f85f64-6543-4562-b3fc-2c963f66afab",
+  "source": "aeros-project.eu/llo/docker",
+  "type": "llo.docker.event",
+  "datacontenttype": "application/json",
+  "time": "2025-01-16T17:00:45.123456Z",
+  "data": {
+    "component": "nginx",
+    "service": "1234abcd5678",
+    "action": "create",
+    "image": "nginx",
+    "exposePorts": true,
+    "ports": [
+      {
+        "number": 80,
+        "protocol": "TCP"
+      }
+    ],
+    "envVars": [
+      {
+        "key": "TEST",
+        "value": "pepe"
+      }
+    ],
+    "networkOverlay": {
+      "internalIp": "10.13.36.3/32",
+      "dns": "10.13.36.1",
+      "privateKey": "CLnZYanrU2CJmbLrvI4xoVzFamxz8LTq7zpkODWot1Y=",
+      "publicKey": "cCsiQ7iEClPfIwqejeCXsGkLc9WHefV8yg9i9zVqoh0=",
+      "endpoint": "my-domain.aerios-project.eu:51820",
+      "allowedIps": "10.13.36.0/24",
+      "persistentKeepalive": 25,
+      "mtu": 1420
+    }
+  }
+}'
